@@ -1,0 +1,3 @@
+import type { MetadataRoute } from 'next';
+import { services, products, projects } from '@/data/company';
+export default function sitemap(): MetadataRoute.Sitemap { const base = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.nexgenfuelworks.com'; return ['/', '/about', '/leadership', '/services', '/products', '/projects', '/partners', '/news', '/contact', '/request-quote', ...services.map(s=>`/services/${s.slug}`), ...products.map(p=>`/products/${p.slug}`), ...projects.map(p=>`/projects/${p.slug}`)].map(p => ({ url: `${base}${p}`, changeFrequency: 'monthly', priority: p === '/' ? 1 : 0.7 })); }

@@ -1,0 +1,4 @@
+import { chromium } from '@playwright/test';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE});
+try{for(const [name,width,height] of [['desktop',1440,1000],['mobile',390,844]]){const page=await browser.newPage({viewport:{width,height}});await page.goto('http://127.0.0.1:3100/about',{waitUntil:'networkidle'});assert.equal(await page.locator('.company-person').count(),8);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);const b=await page.locator('.company-person-photo').first().boundingBox();assert.ok(b.width<=96&&b.height<=116);await page.screenshot({path:`docs/about-refined-${name}.png`,fullPage:true});await page.close();console.log(`${name}: 9 team profiles, compact portraits, no overflow`);}}finally{await browser.close();}

@@ -1,0 +1,5 @@
+'use client';
+import { motion, useInView, useReducedMotion, animate } from 'motion/react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+export function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) { const reduced = useReducedMotion(); return <motion.div className={className} initial={reduced ? false : { y: 22 }} whileInView={{ y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55 }}>{children}</motion.div>; }
+export function Counter({ value, suffix }: { value: number; suffix: string }) { const ref = useRef<HTMLSpanElement>(null); const visible = useInView(ref, { once: true }); const reduced = useReducedMotion(); const [display, setDisplay] = useState(value); useEffect(() => { if (!visible || reduced || value === 2018) return; const controls = animate(0, value, { duration: 1.2, onUpdate: (v) => setDisplay(Math.round(v)) }); return () => controls.stop(); }, [visible, reduced, value]); return <span ref={ref}><span className="sr-only">{value}{suffix}</span><span aria-hidden="true">{display}<em>{suffix}</em></span></span>; }

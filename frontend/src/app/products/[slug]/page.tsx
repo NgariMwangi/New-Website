@@ -1,0 +1,8 @@
+import Image from 'next/image';
+import { notFound } from 'next/navigation';
+import { products,image } from '@/data/company';
+import { PageHero } from '@/components/page-hero';
+import { Button } from '@/components/ui';
+export function generateStaticParams(){return products.map(p=>({slug:p.slug}));}
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const p=products.find(p=>p.slug===slug);return {title:p?.name,description:p?.description,alternates:{canonical:`/products/${slug}`}};}
+export default async function Product({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const p=products.find(p=>p.slug===slug);if(!p)notFound();return <><PageHero label="Products & Spare Parts" title={p.name} description={p.description}/><section className="section"><div className="container detail-grid"><div className="detail-copy"><div className="detail-image product-image"><Image src={image(p.image)} alt={p.name} fill sizes="(max-width: 760px) 100vw, 60vw"/></div><h2>Supplied and supported locally.</h2><p>{p.description}</p><p>Send us your dispenser model, serial number and requirements. Our team will confirm the right part, availability and lead time. Equipment can be supplied alone or fitted by our technicians as part of a maintenance visit.</p><div className="detail-meta">{p.brand&&<span>{p.brand}</span>}<span>{p.category}</span></div></div><aside className="detail-aside"><h3>Request this equipment.</h3><p>Tell us your quantity, site location and technical requirements.</p><Button href={`/request-quote?product=${p.slug}`}>Request a Quotation</Button></aside></div></section></>;}

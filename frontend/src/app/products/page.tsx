@@ -1,0 +1,4 @@
+import { PageHero } from '@/components/page-hero';
+import { Catalogue } from '@/components/catalogue';
+export const metadata={title:'Products & Genuine Spare Parts',description:'Wayne and Tokheim dispensers, Dover Fusion controllers, genuine parts, OPW and ZVA nozzles and PCL equipment.',alternates:{canonical:'/products'}};
+export default async function Products({searchParams}:{searchParams:Promise<{category?:string}>}){const {category}=await searchParams;return <><PageHero label="Products & Spare Parts" title="Genuine Equipment. Lasting Performance." description="Wayne and Tokheim equipment and genuine spare parts, supplied and supported locally. A B2B catalogue for your next quotation."/><section className="section"><div className="container"><Catalogue kind="products" initialCategory={category}/></div></section></>;}

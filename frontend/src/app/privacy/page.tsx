@@ -1,0 +1,3 @@
+import { PageHero } from '@/components/page-hero';
+export const metadata={title:'Privacy Policy',robots:{index:false,follow:true}};
+export default function Privacy(){return <><PageHero label="Privacy Policy" title="Privacy Policy."/><section className="section"><div className="container legal"><h2>Policy pending company approval</h2><p>The supplied company profile does not contain an approved privacy policy. This page is reserved for the company’s reviewed policy before production launch.</p><p>For privacy enquiries, contact <a className="text-link" href="mailto:info@nexgenfuelworks.com">info@nexgenfuelworks.com</a>.</p></div></section></>;}

@@ -1,0 +1,3 @@
+import { PageHero } from '@/components/page-hero';
+export const metadata={title:'Terms of Use',robots:{index:false,follow:true}};
+export default function Terms(){return <><PageHero label="Terms of Use" title="Terms of Use."/><section className="section"><div className="container legal"><h2>Terms pending company approval</h2><p>The supplied company profile does not contain approved terms of use. This page is reserved for the company’s reviewed terms before production launch.</p><p>Equipment availability, specifications and commercial terms should be confirmed directly with the NexGen team.</p></div></section></>;}
