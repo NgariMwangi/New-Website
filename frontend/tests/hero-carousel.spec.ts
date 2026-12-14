@@ -19,9 +19,12 @@ test('hero station images load and visitors can select and pause them', async ({
     expect(viewer).not.toBeNull();
     expect(stage).not.toBeNull();
     expect(viewer!.width).toBeCloseTo(stage!.width, 0);
-    const button = await page.getByRole('link', { name: 'Explore Our Services', exact: true }).boundingBox();
-    expect(button).not.toBeNull();
-    expect(viewer!.y + viewer!.height).toBeCloseTo(button!.y + button!.height, 0);
+    const regions = await page.getByRole('group', { name: 'Regional operations' }).boundingBox();
+    expect(regions).not.toBeNull();
+    await expect.poll(async () => {
+      const current = await page.locator('.hero-carousel-images').boundingBox();
+      return current ? Math.abs(current.y + current.height - (regions!.y + regions!.height + 16)) : Infinity;
+    }).toBeLessThan(1);
     expect(viewer!.height).toBeLessThan(stage!.height);
     const sizes = await images.evaluateAll(items => items.map(item => ({ width: item.clientWidth, height: item.clientHeight })));
     expect(sizes.every(size => size.width === sizes[0].width && size.height === sizes[0].height)).toBe(true);

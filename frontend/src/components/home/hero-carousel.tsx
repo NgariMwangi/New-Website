@@ -30,16 +30,16 @@ export function HeroCarousel() {
   useEffect(() => {
     const stage = document.querySelector<HTMLElement>('.hero-stage');
     const copy = stage?.querySelector<HTMLElement>('.hero-copy');
-    const button = stage?.querySelector<HTMLElement>('.hero-primary');
-    if (!stage || !copy || !button) return;
+    const regions = stage?.querySelector<HTMLElement>('.hero-regions');
+    if (!stage || !copy || !regions) return;
 
     const update = () => {
-      const height = button.getBoundingClientRect().bottom - stage.getBoundingClientRect().top;
+      const height = regions.getBoundingClientRect().bottom - stage.getBoundingClientRect().top + 16;
       stage.style.setProperty('--hero-photo-height', `${height}px`);
     };
     const observer = new ResizeObserver(update);
     observer.observe(copy);
-    observer.observe(button);
+    observer.observe(regions);
     window.addEventListener('resize', update);
     update();
     return () => {
