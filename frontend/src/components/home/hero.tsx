@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { HeroCarousel } from './hero-carousel';
 import Link from 'next/link';
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 
@@ -12,9 +12,6 @@ export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-stage">
-        <Image className="hero-scene" src="/images/stock/forecourt-dusk.jpg"
-          alt="Wide-angle photograph of an illuminated fuel-station canopy and dispensers at dusk, illustrative photography"
-          fill priority sizes="100vw" quality={90} />
         <div className="hero-scene-shade" aria-hidden="true" />
         <div className="container hero-composition">
           <div className="hero-copy">
@@ -34,9 +31,9 @@ export function Hero() {
             <Link href="/request-quote">Request a Quotation <ArrowRight size={18} aria-hidden="true" /></Link>
           </aside>
         </div>
+        <HeroCarousel />
         <div className="container hero-scene-footer">
           <a href="#achievements" className="hero-scroll"><ArrowDown size={16} aria-hidden="true" /><span>DISCOVER NEXGEN</span></a>
-          <a className="hero-photo-credit" href="https://www.pexels.com/photo/wide-angle-shot-of-a-modern-gas-station-at-dusk-28861585/" target="_blank" rel="noopener noreferrer">Illustrative photo / Jacob Evans, Pexels <ArrowUpRight size={12} aria-hidden="true" /></a>
         </div>
       </div>
       <nav className="hero-capabilities" aria-label="Explore our engineering capabilities">

@@ -18,7 +18,7 @@
 .site-nav-row > button { display:flex; align-items:center; justify-content:center; min-height:36px; width:26px; border:0; padding:0; background:transparent; color:inherit; }
 .site-nav-row > button svg { transition:transform .2s; }
 .site-nav-row.is-expanded > button svg { transform:rotate(180deg); }
-.site-nav-row.is-active,.site-nav-row.is-expanded,.site-nav-row:hover { color:var(--blue); }
+.site-nav-row.is-active,.site-nav-row.is-expanded,.site-nav-row:hover { color:#0049b8; }
 .site-nav-row.is-active::after { content:''; position:absolute; bottom:2px; left:7px; width:18px; height:2px; background:var(--blue); }
 .site-nav-action { padding-left:22px; margin-left:8px; border-left:1px solid var(--line); }
 .site-nav-quote { display:inline-flex; align-items:center; min-height:44px; background:var(--blue); color:white; font-size:11px; font-weight:600; padding-left:17px; gap:20px; transition:background .2s; }

@@ -1,6 +1,17 @@
 .hero { padding-top:96px; background:var(--navy); color:white; }
 .hero-stage { position:relative; isolation:isolate; overflow:hidden; }
 .hero-scene { z-index:-2; object-fit:cover; object-position:center 47%; }
+.hero-carousel-images { position:absolute; inset:0; z-index:-2; }
+.hero-carousel-image { opacity:0; transition:opacity 1.2s ease; }
+.hero-carousel-image.is-active { opacity:1; }
+.hero-carousel-controls { position:absolute; z-index:2; bottom:20px; right:max(24px,calc((100% - 1240px)/2)); max-width:calc(100% - 230px); text-align:right; }
+.hero-carousel-stations { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; }
+.hero-carousel-stations button { border:1px solid #ffffff70; background:#061223dc; color:white; padding:9px 12px; min-height:44px; font:inherit; font-size:11px; cursor:pointer; }
+.hero-carousel-stations button[aria-pressed="true"] { background:white; color:#061223; border-color:white; }
+.hero-carousel-stations button:focus-visible { outline:3px solid #86bcff; outline-offset:3px; }
+.hero-carousel-toggle { display:grid; place-items:center; }
+.hero-carousel-credit { display:inline-block; margin-top:8px; font-size:10px; color:white; background:#061223dc; padding:4px 7px; }
+.hero-carousel-credit:hover { text-decoration:underline; }
 .hero-scene-shade { position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(6,18,35,.96),rgba(6,18,35,.86) 34%,rgba(6,18,35,.3) 68%,rgba(6,18,35,.06)),linear-gradient(0deg,rgba(6,18,35,.9),transparent 45%); }
 .hero-composition { display:grid; grid-template-columns:minmax(0,1fr) 310px; gap:80px; align-items:end; min-height:690px; padding-top:74px; padding-bottom:90px; }
 .hero-copy { align-self:center; max-width:740px; }
@@ -38,6 +49,11 @@
 .hero-capabilities-grid p { font-size:10px; color:#c2cede; margin-top:7px; }
 .hero-capabilities-grid > a > svg { margin-left:auto; flex-shrink:0; color:white; }
 .hero-capabilities-grid > a:hover { background:#ffffff08; }
+@media(min-width:761px) {
+  .hero-carousel-images { background:#061223; }
+  .hero-carousel-image { object-fit:cover; object-position:center; }
+  .hero-scene-shade { background:linear-gradient(90deg,#061223 0%,rgba(6,18,35,.96) 22%,rgba(6,18,35,.66) 45%,rgba(6,18,35,.12) 72%),linear-gradient(0deg,rgba(6,18,35,.9),transparent 38%); }
+}
 @media(min-width:1600px) { .hero-composition { min-height:760px; } }
 @media(max-width:1200px) { .hero-composition { gap:38px; grid-template-columns:minmax(0,1fr) 280px; }.hero h1 { font-size:52px; }.hero-project-panel { padding:22px; }.hero-capabilities-grid > a { gap:12px; padding:25px 20px; }.hero-capabilities-grid h2 { font-size:15px; } }
 @media(max-width:1000px) { .hero { padding-top:82px; }.hero-composition { gap:30px; grid-template-columns:minmax(0,1fr) 255px; min-height:680px; }.hero h1 { font-size:46px; }.hero-project-panel h2 { font-size:27px; }.hero-actions { gap:16px; }.hero-capabilities-grid > a { padding:24px 16px; }.hero-capabilities-grid > a > svg { width:18px; }.hero-capabilities-grid p { font-size:9px; } }
@@ -56,3 +72,15 @@
 .hero-capabilities-grid h2 { font-size:16px; }.hero-capabilities-grid p { font-size:10px; }
 }
 @media(prefers-reduced-motion:reduce) { .hero a { transition:none; } }
+@media(max-width:760px) {
+  .hero-stage { display:flex; flex-direction:column; background:var(--navy); }
+  .hero-carousel-images { position:absolute; inset:0 0 auto; z-index:-2; width:100%; height:var(--hero-photo-height, 550px); background:#0b1c31; }
+  .hero-carousel-image { object-fit:cover; object-position:center; }
+  .hero-scene-shade { display:block; bottom:auto; height:var(--hero-photo-height, 550px); background:linear-gradient(180deg,rgba(6,18,35,.76),rgba(6,18,35,.82) 55%,rgba(6,18,35,.94)); }
+  .hero-carousel-controls { position:relative; inset:auto; order:2; width:100%; max-width:none; padding:14px 22px 0; text-align:left; }
+  .hero-carousel-stations { display:none; }
+  .hero-carousel-credit { font-size:12px; line-height:1.5; padding:7px 0; background:transparent; overflow-wrap:anywhere; }
+  .hero-composition { order:0; width:100%; padding-top:32px; padding-bottom:30px; }
+  .hero-scene-footer { position:relative; inset:auto; order:3; padding-bottom:18px; }
+}
+@media(prefers-reduced-motion:reduce) { .hero-carousel-image { transition:none; } }

@@ -118,3 +118,58 @@ Validation passed: docker compose config --quiet; npm lint; npm production build
 
 ## Simplified Docker setup - 2026-11-11
 Simplified Dockerfile to two stages and Compose to a single web service with fixed port 3002:3000 and restart policy. No environment file is required. README now documents docker compose up --build -d and http://YOUR_SERVER_IP:3002. Docker Compose configuration validation passed. The previous image build and runtime smoke checks passed before this simplification; image build and runtime checks were not rerun for this revision. Application source is unchanged.
+
+## Homepage station carousel - 2026-12-14
+Implemented five locally stored illustrative station images in the requested Shell, TotalEnergies, Puma Energy, Oryx Energies and Rubis Energies order. Added six-second crossfades, labelled station selectors, pause/resume, pause during control interaction and manual selection, hidden-tab handling and reduced-motion support. Retained hero copy and capability navigation. Image provenance and unresolved operator-image reuse permissions are in content-inventory.md.
+
+Validation: lint and production build passed, with all 54 static pages generated. Four focused browser tests passed on desktop and mobile, covering all images loading, station selection, pause/resume, automatic advance, reduced-motion behavior and horizontal overflow. Homepage accessibility/layout test passed on mobile. Desktop initially exposed insufficient contrast on the active Home navigation link over the translucent header (4.3:1); darkened active/hover/expanded navigation text and the desktop homepage accessibility test then passed. Source photographs and desktop/mobile screenshots were visually reviewed. First build needed retries for some existing project pages during local resource contention and completed; final build generated all pages successfully. No server deployment performed. Third-party operator photograph reuse permissions remain unresolved as documented.
+
+## User-supplied Shell image replacement - 2026-12-14
+Downloaded and visually verified the exact ACO Kenya PNG supplied by the user (1370 x 1120). Updated the Shell carousel source, descriptive alt text and source credit; preserved the previous image. Recorded provenance and unresolved licence information in content-inventory.md. Lint, production build (54 generated pages) and TypeScript passed. PNG integrity verification passed. Browser carousel tests were not repeated for this asset/source-only replacement.
+
+## Mobile hero photo framing - 2026-12-14
+Changed the <=760px layout from a full-height background crop to a dedicated 230-400px image viewer above the text. object-fit: contain preserves each complete station photograph, with centred framing and navy backing. Brand selectors, playback control and source credit flow beneath the viewer in a three-column control layout. Copy, project panel and scroll link follow in normal flow; desktop styling is retained.
+
+Four desktop/mobile carousel browser tests passed, including image loading, station selection, playback, reduced motion, no horizontal overflow and new mobile checks confirming contained images and image-before-copy placement. Saved five mobile station screenshots in docs/hero-mobile-*.png and visually reviewed Shell and Puma framing. Lint and production build passed (54 generated pages). The prior mobile crop is no longer used. Image sources and unresolved photo permissions are unchanged. No deployment performed.
+
+## Mobile hero text before images - 2026-12-14
+Moved the mobile station viewer below the hero text and project panel, with controls and credit beneath the photos. Updated DOM reading order and mobile layout assertion. Both mobile carousel tests passed, including image-below-copy positioning, full-image containment, selection, rotation, reduced motion and overflow. Lint, production build (54 pages) and TypeScript passed. No deployment performed.
+
+## Mobile hero background - 2026-12-14
+Restored mobile station photographs as full-stage backgrounds, with equal slide frame dimensions and a contrast overlay. Both mobile carousel tests passed, including equal image dimensions, selection, playback and reduced motion. Lint, production build (54 generated pages) and TypeScript passed. No deployment performed.
+
+## Mobile hero image height - 2026-12-14
+Adjusted the mobile carousel image and overlay to end at the bottom of the Explore Our Services button, with ResizeObserver updating the height as the copy or viewport changes. Images remain equally sized; image provenance is unchanged. Two mobile carousel tests passed, including button-aligned background, image dimensions, playback, selection, and reduced motion. Lint, production build (54 pages), and TypeScript passed. No deployment performed.
+
+## Mobile carousel rotation - 2026-12-14
+Fixed touch interactions stopping carousel rotation: only mouse hover and keyboard-visible focus suspend automatic rotation, and selecting a station no longer permanently pauses it. The explicit pause control and reduced-motion preference remain available. Three mobile tests passed, including automatic initial advance and advance after a real touchscreen tap, controls, image sizing and reduced motion. Lint and production build passed; TypeScript run completed as reported in command output. No deployment performed.
+
+## Mobile carousel buttons hidden - 2026-12-14
+Hid station-selection and pause buttons at widths up to 760px as requested. Attribution stays visible and slides rotate automatically unless reduced motion is requested. Desktop buttons remain available. Note: mobile users cannot manually pause the automatic rotation; this is an accessibility limitation of the requested button-free design. Carousel browser tests: five passed, one desktop-only skip. Lint, production build (54 pages), and TypeScript passed. No deployment performed.
+
+## User-supplied Rubis image - 2026-12-14
+Downloaded the supplied 1320 x 742 JPEG unchanged and replaced the Rubis carousel slide, attribution and alt text. Prior files are preserved; provenance and unresolved reuse permission are in content-inventory.md. Three mobile carousel tests passed, including image loading and rotation. Lint, production build (54 pages) and TypeScript passed. No deployment performed.
+
+## Large-screen hero photo fitting - 2026-12-14
+At widths above 760px, station photos use contain with right-aligned framing so the complete source image fits in the hero. A dim blurred copy of the same photo fills remaining space behind the image and existing text gradient; mobile styling is unchanged. No new photo sources or claims. Desktop and mobile carousel tests: five passed, one desktop-only skip. Desktop Shell, Puma and Rubis screenshots were inspected. Lint, production build (54 pages), and TypeScript passed. No deployment performed.
+
+## Full-width desktop hero images - 2026-12-14
+Changed desktop hero images to cover the entire stage width at the existing height, removing the duplicate blurred backdrops. Images may crop to fill the available aspect ratio. Desktop carousel tests: two passed and one mobile-only test skipped. Lint, production build (54 pages) and TypeScript passed. No deployment performed.
+
+## Rubis user image replacement - 2026-12-14
+Downloaded the supplied Google-hosted JPEG (678 x 452), verified it and replaced the Rubis hero slide and source link. Earlier assets are preserved. Original source and reuse permission remain unconfirmed; see content-inventory.md. Three mobile carousel tests passed, including image load and rotation. Lint, production build (54 pages) and TypeScript passed. No deployment performed.
+
+## Rubis Business Today image - 2026-12-14
+Downloaded the user-supplied 2560 x 1706 JPEG and replaced the Rubis carousel image, alt text and source link. Previous images preserved; provenance and unconfirmed reuse permission recorded in content-inventory.md. Three mobile carousel tests passed. Lint, production build (54 pages) and TypeScript passed. No deployment performed.
+
+## Rubis Koinange hero photo - 2026-12-14
+Selected a real, high-resolution photograph of Rubis Koinange Service Station by SPARTAN PHOTOGRAPHY KENYA and created a 2800 x 1243 wide crop for the carousel; the 6215 x 4311 original is preserved. Source, CC BY 4.0 attribution, and crop details recorded in content-inventory.md and slide credit. Desktop screenshot reviewed with Rubis sign visible. Carousel tests: five passed, one desktop-only skip. Lint, production build (54 pages) and TypeScript passed. No deployment performed.
+
+## Oryx Kenya hero photo - 2026-12-14
+Selected an Oryx Energies Kenya service station photograph (1000 x 667), showing branded canopy, forecourt and roadside sign. Downloaded unchanged and preserved prior photographs; image source and unresolved details recorded in content-inventory.md. Desktop screenshot inspected and canopy branding is visible. Desktop/mobile carousel tests: five passed, one desktop-only skip. Lint, production build (54 pages) and TypeScript passed. No deployment performed.
+
+## Clearer Oryx hero photo - 2026-12-14
+Replaced the 1000px Kenya image with a 2000 x 1065 wide crop of the earlier 2000 x 1333 Oryx Energies station photograph. Original preserved; source and crop documented in content-inventory.md. Desktop screenshot visually inspected with the canopy and Oryx branding visible. Five desktop/mobile carousel tests passed, one mobile-only test skipped on desktop; lint, production build (54 pages), and TypeScript passed. No deployment performed.
+
+## Shell and TotalEnergies hero photos - 2026-12-14
+Replaced Shell and TotalEnergies slides with unchanged operator-published photographs (3610 x 2030 and 2000 x 1126 respectively). Source credits and alt text updated; original assets preserved and image provenance recorded in content-inventory.md. Desktop screenshots visually inspected; branding visible. Carousel browser tests: five passed, one desktop-only skip. Lint, production build (54 pages) and TypeScript passed. No deployment performed.

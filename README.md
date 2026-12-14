@@ -35,6 +35,8 @@ Open `http://YOUR_SERVER_IP:3002` (or `http://localhost:3002` locally). No envir
 
 Use `docker compose logs -f` to view logs and `docker compose down` to stop the site.
 
+For `new.nexgenfuelworks.com`, follow the [Nginx and HTTPS setup](infrastructure/nginx/README.md).
+
 ## Project contents
 
 - `frontend/src/app/`: server-rendered public routes and SEO.
