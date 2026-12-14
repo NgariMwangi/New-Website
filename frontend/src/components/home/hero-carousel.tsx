@@ -28,28 +28,6 @@ export function HeroCarousel() {
   }, []);
 
   useEffect(() => {
-    const stage = document.querySelector<HTMLElement>('.hero-stage');
-    const copy = stage?.querySelector<HTMLElement>('.hero-copy');
-    const regions = stage?.querySelector<HTMLElement>('.hero-regions');
-    if (!stage || !copy || !regions) return;
-
-    const update = () => {
-      const height = regions.getBoundingClientRect().bottom - stage.getBoundingClientRect().top + 16;
-      stage.style.setProperty('--hero-photo-height', `${height}px`);
-    };
-    const observer = new ResizeObserver(update);
-    observer.observe(copy);
-    observer.observe(regions);
-    window.addEventListener('resize', update);
-    update();
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('resize', update);
-      stage.style.removeProperty('--hero-photo-height');
-    };
-  }, []);
-
-  useEffect(() => {
     if (paused || reducedMotion || hovering || keyboardFocus) return;
     const timer = window.setInterval(() => {
       if (!document.hidden) setActive(index => (index + 1) % slides.length);

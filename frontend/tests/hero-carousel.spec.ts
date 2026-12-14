@@ -15,17 +15,14 @@ test('hero station images load and visitors can select and pause them', async ({
   if (testInfo.project.name === 'mobile') {
     await expect(images.first()).toHaveCSS('object-fit', 'cover');
     const viewer = await page.locator('.hero-carousel-images').boundingBox();
-    const stage = await page.locator('.hero-stage').boundingBox();
-    expect(viewer).not.toBeNull();
-    expect(stage).not.toBeNull();
-    expect(viewer!.width).toBeCloseTo(stage!.width, 0);
+    const button = await page.getByRole('link', { name: 'Explore Our Services', exact: true }).boundingBox();
     const regions = await page.getByRole('group', { name: 'Regional operations' }).boundingBox();
+    expect(viewer).not.toBeNull();
+    expect(button).not.toBeNull();
     expect(regions).not.toBeNull();
-    await expect.poll(async () => {
-      const current = await page.locator('.hero-carousel-images').boundingBox();
-      return current ? Math.abs(current.y + current.height - (regions!.y + regions!.height + 16)) : Infinity;
-    }).toBeLessThan(1);
-    expect(viewer!.height).toBeLessThan(stage!.height);
+    expect(viewer!.y + viewer!.height).toBeLessThanOrEqual(button!.y);
+    expect(button!.y + button!.height).toBeLessThanOrEqual(regions!.y);
+    await expect(page.locator('.hero-project-link')).toBeHidden();
     const sizes = await images.evaluateAll(items => items.map(item => ({ width: item.clientWidth, height: item.clientHeight })));
     expect(sizes.every(size => size.width === sizes[0].width && size.height === sizes[0].height)).toBe(true);
     await expect(images.nth(1)).toHaveClass(/is-active/, { timeout: 12000 });

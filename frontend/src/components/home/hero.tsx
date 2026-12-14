@@ -18,6 +18,7 @@ export function Hero() {
             <p className="hero-kicker"><span aria-hidden="true" /> PETROLEUM ENGINEERING / EAST AFRICA</p>
             <h1 id="hero-title">Engineering the infrastructure that powers <span>East Africa.</span></h1>
             <p className="hero-description">From the first site survey to a fully connected forecourt. Equipment, technology and engineering brought together by one partner.</p>
+            <HeroCarousel />
             <div className="hero-actions">
               <Link href="/services" className="hero-primary">Explore Our Services <span><ArrowUpRight size={20} aria-hidden="true" /></span></Link>
               <Link href="/projects" className="hero-project-link">Discover Our Projects <ArrowRight size={18} aria-hidden="true" /></Link>
@@ -31,7 +32,6 @@ export function Hero() {
             <Link href="/request-quote">Request a Quotation <ArrowRight size={18} aria-hidden="true" /></Link>
           </aside>
         </div>
-        <HeroCarousel />
         <div className="container hero-scene-footer">
           <a href="#achievements" className="hero-scroll"><ArrowDown size={16} aria-hidden="true" /><span>DISCOVER NEXGEN</span></a>
         </div>
