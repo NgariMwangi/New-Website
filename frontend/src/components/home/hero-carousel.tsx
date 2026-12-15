@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 
 const slides = [
   { name: 'Shell', src: '/images/stations/shell-vivo.jpg', alt: 'Shell service station with a yellow and red canopy and multiple fuel dispensers', credit: 'Vivo Energy', source: 'https://www.vivoenergy.com/en/our-business/retail' },
-  { name: 'TotalEnergies', src: '/images/stations/total-madagascar.webp', alt: 'TotalEnergies service station in Madagascar with a branded canopy, fuel pumps and shop', credit: 'TotalEnergies Madagascar', source: 'https://totalenergies.mg/inauguration-de-deux-stations-service-nouvelle-generation-un-double-historique-signe-totalenergies' },
+  { name: 'TotalEnergies', src: '/images/stations/total-factbook.jpg', alt: 'TotalEnergies service station with a branded canopy and multiple fuel pumps', credit: 'TotalEnergies (cropped)', source: 'https://totalenergies.com/sites/g/files/nytnzq121/files/documents/totalenergies_factbook-2024_2025_en.pdf#page=136' },
   { name: 'Puma Energy', src: '/images/stations/puma.jpg', alt: 'Puma Energy petrol station with branded canopy and fuel dispensers', credit: 'Puma Energy', source: 'https://pumaenergy.com/retail/' },
   { name: 'Oryx Energies', src: '/images/stations/oryx-clear-hero.webp', alt: 'Oryx service station with a branded canopy, fuel pumps and Oasis shop', credit: 'Oryx Energies (cropped)', source: 'https://www.oryxenergies.com/what-we-do/shop-and-services' },
   { name: 'Rubis Energies', src: '/images/stations/rubis-koinange-hero.jpg', alt: 'Rubis Koinange service station in Nairobi, with branded canopy, sign and fuel pumps', credit: 'Spartan Photography Kenya / CC BY 4.0 (cropped)', source: 'https://commons.wikimedia.org/wiki/File:Rubis_Koinange_Service_Station.jpg' },
